@@ -9,6 +9,7 @@ import {
   Sparkles,
   IndianRupee,
   CheckCircle,
+  ArrowUpRight,
 } from 'lucide-react';
 
 export const formatStipend = (stipend) => {
@@ -29,6 +30,7 @@ export default function InternshipCard({
   internship,
   onToggleSave,
   showBookmark = false,
+  index = 0,
 }) {
   const companyName = internship.company?.name || 'Partner Company';
   const daysLeft = Math.max(
@@ -38,16 +40,19 @@ export default function InternshipCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.2 }}
-      className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-card transition-shadow hover:shadow-xl hover:border-indigo-300 dark:hover:border-indigo-700"
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      whileHover={{ y: -5 }}
+      transition={{ duration: 0.25, delay: Math.min(index * 0.04, 0.24) }}
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-card transition-all hover:shadow-xl hover:border-indigo-300 dark:hover:border-indigo-700"
     >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/15 to-cyan-500/15 text-indigo-600 dark:text-indigo-400 font-bold text-base border border-indigo-100 dark:border-indigo-900/60">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/15 to-cyan-500/15 text-indigo-600 dark:text-indigo-400 font-bold text-base border border-indigo-100 dark:border-indigo-900/60 transition-transform duration-300 group-hover:scale-105">
               {companyName.slice(0, 2).toUpperCase()}
             </div>
             <div className="min-w-0">
@@ -62,45 +67,46 @@ export default function InternshipCard({
           </div>
 
           {showBookmark && (
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.85 }}
               onClick={() => onToggleSave?.(internship._id)}
               title={internship.isSaved ? 'Remove bookmark' : 'Save opportunity'}
-              className={`rounded-lg p-2 transition ${
+              className={`rounded-xl p-2 transition ${
                 internship.isSaved
                   ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400'
                   : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700'
               }`}
             >
               <Bookmark className={`h-4 w-4 ${internship.isSaved ? 'fill-current' : ''}`} />
-            </button>
+            </motion.button>
           )}
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2 text-xs">
+        <div className="mt-4 flex flex-wrap gap-1.5 sm:gap-2 text-xs">
           <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-medium text-slate-700 dark:text-slate-300">
-            <MapPin className="h-3.5 w-3.5 text-slate-400" />
-            {internship.location}
+            <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+            <span className="truncate max-w-[130px]">{internship.location}</span>
           </span>
           <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 px-2.5 py-1 font-medium text-indigo-700 dark:text-indigo-300">
             {internship.workMode}
           </span>
           <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 font-semibold text-emerald-700 dark:text-emerald-300">
-            <IndianRupee className="h-3 w-3" />
+            <IndianRupee className="h-3 w-3 shrink-0" />
             {formatStipend(internship.stipend)}
           </span>
           <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-medium text-slate-600 dark:text-slate-400">
-            <Clock className="h-3.5 w-3.5" />
+            <Clock className="h-3.5 w-3.5 shrink-0" />
             {internship.duration}
           </span>
         </div>
 
         {internship.skillsRequired?.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
             {internship.skillsRequired.slice(0, 4).map((skill) => (
               <span
                 key={skill}
-                className="rounded-md border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300"
+                className="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300"
               >
                 {skill}
               </span>
@@ -136,9 +142,9 @@ export default function InternshipCard({
 
         <Link
           to={`/internships/${internship._id}`}
-          className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform"
         >
-          View Details →
+          View Details <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>
     </motion.div>

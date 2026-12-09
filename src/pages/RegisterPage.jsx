@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Briefcase, Building2, Eye, EyeOff, GraduationCap, Lock, Mail, User, UserPlus } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -47,9 +48,17 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
       <Navbar />
-      <main className="flex flex-1 items-center justify-center px-4 py-12">
-        <div className="w-full max-w-lg">
-          <div className="glass-panel rounded-3xl p-8">
+      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-10 sm:py-12">
+        <div className="pointer-events-none absolute -top-24 left-10 h-72 w-72 rounded-full bg-violet-400/15 blur-3xl animate-float-slow" />
+        <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl animate-float-slow" />
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="relative z-10 w-full max-w-lg"
+        >
+          <div className="glass-panel rounded-3xl p-6 sm:p-8">
             <div className="mb-6 flex flex-col items-center text-center">
               <BrandLogo />
               <h1 className="mt-4 text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -86,11 +95,18 @@ export default function RegisterPage() {
               </button>
             </div>
 
-            {error && (
-              <div className="mb-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/60 px-4 py-3 text-xs font-semibold text-rose-700 dark:text-rose-300">
-                {error}
-              </div>
-            )}
+            <AnimatePresence>
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="mb-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/60 px-4 py-3 text-xs font-semibold text-rose-700 dark:text-rose-300"
+                >
+                  {error}
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -202,7 +218,7 @@ export default function RegisterPage() {
               </Link>
             </p>
           </div>
-        </div>
+        </motion.div>
       </main>
       <Footer compact />
     </div>

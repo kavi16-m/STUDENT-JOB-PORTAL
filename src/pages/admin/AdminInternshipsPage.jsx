@@ -142,12 +142,12 @@ export default function AdminInternshipsPage() {
       title="Manage All Internships"
       subtitle="Post, edit, feature, expire, or delete internship listings across companies"
       actions={
-        <div className="flex items-center gap-2">
-          <button type="button" onClick={handleExpireCheck} className="btn-secondary py-2 text-xs">
-            <Clock className="h-4 w-4" /> Expire Past Deadlines
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={handleExpireCheck} className="btn-secondary py-2 px-3 text-xs">
+            <Clock className="h-4 w-4" /> <span className="hidden sm:inline">Expire Past Deadlines</span><span className="sm:hidden">Expire</span>
           </button>
-          <button type="button" onClick={openCreate} className="btn-primary py-2 text-xs">
-            <PlusCircle className="h-4 w-4" /> Post Opportunity
+          <button type="button" onClick={openCreate} className="btn-primary py-2 px-3 text-xs">
+            <PlusCircle className="h-4 w-4" /> <span className="hidden sm:inline">Post Opportunity</span><span className="sm:hidden">Post</span>
           </button>
         </div>
       }

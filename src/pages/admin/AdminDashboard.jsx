@@ -62,18 +62,20 @@ export default function AdminDashboard() {
       ) : (
         <div className="space-y-6">
           {/* 5 KPI Cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-5">
             <StatCard
               title="Total Students"
               value={stats.totalStudents ?? 0}
               icon={GraduationCap}
               accent="indigo"
+              delay={0}
             />
             <StatCard
               title="Total Recruiters"
               value={stats.totalRecruiters ?? 0}
               icon={Users}
               accent="cyan"
+              delay={0.05}
             />
             <StatCard
               title="Total Internships"
@@ -81,12 +83,14 @@ export default function AdminDashboard() {
               subtitle={`${stats.expiredOpportunities ?? 0} expired`}
               icon={Briefcase}
               accent="amber"
+              delay={0.1}
             />
             <StatCard
               title="Active Roles"
               value={stats.activeOpportunities ?? 0}
               icon={CheckCircle2}
               accent="emerald"
+              delay={0.15}
             />
             <StatCard
               title="Applications"
@@ -94,6 +98,7 @@ export default function AdminDashboard() {
               subtitle={`${stats.totalCompanies ?? 0} companies`}
               icon={Building2}
               accent="rose"
+              delay={0.2}
             />
           </div>
 

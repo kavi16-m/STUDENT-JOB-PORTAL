@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Area,
   AreaChart,
@@ -84,21 +85,24 @@ export default function StudentDashboard() {
               </Link>
             </div>
             <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-white/25">
-              <div
-                className="h-full rounded-full bg-white transition-all duration-500"
-                style={{ width: `${stats.profileCompletion || 0}%` }}
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${stats.profileCompletion || 0}%` }}
+                transition={{ duration: 0.7, ease: 'easeOut' }}
+                className="h-full rounded-full bg-white"
               />
             </div>
           </div>
 
           {/* KPI Cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatCard
               title="Total Applications"
               value={stats.totalApplications ?? 0}
               subtitle="All submitted roles"
               icon={Briefcase}
               accent="indigo"
+              delay={0}
             />
             <StatCard
               title="Pending Review"
@@ -106,6 +110,7 @@ export default function StudentDashboard() {
               subtitle="Applied & Under Review"
               icon={Clock}
               accent="amber"
+              delay={0.05}
             />
             <StatCard
               title="Shortlisted / Selected"
@@ -113,6 +118,7 @@ export default function StudentDashboard() {
               subtitle="Shortlisted, Interview & Selected"
               icon={CheckCircle2}
               accent="emerald"
+              delay={0.1}
             />
             <StatCard
               title="Rejected"
@@ -120,6 +126,7 @@ export default function StudentDashboard() {
               subtitle="Closed applications"
               icon={XCircle}
               accent="rose"
+              delay={0.15}
             />
           </div>
 

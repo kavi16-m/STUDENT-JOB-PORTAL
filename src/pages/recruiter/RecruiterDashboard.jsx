@@ -65,13 +65,14 @@ export default function RecruiterDashboard() {
             </div>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatCard
               title="Active Job Posts"
               value={stats.activePosts ?? 0}
               subtitle={`${stats.totalPosts ?? 0} total posts`}
               icon={Briefcase}
               accent="indigo"
+              delay={0}
             />
             <StatCard
               title="Total Applicants"
@@ -79,6 +80,7 @@ export default function RecruiterDashboard() {
               subtitle="Across your postings"
               icon={Users}
               accent="cyan"
+              delay={0.05}
             />
             <StatCard
               title="Shortlisted / Interview"
@@ -86,6 +88,7 @@ export default function RecruiterDashboard() {
               subtitle="Progressed candidates"
               icon={CheckCircle2}
               accent="amber"
+              delay={0.1}
             />
             <StatCard
               title="Selected Candidates"
@@ -93,6 +96,7 @@ export default function RecruiterDashboard() {
               subtitle="Offers extended"
               icon={CheckCircle2}
               accent="emerald"
+              delay={0.15}
             />
           </div>
 

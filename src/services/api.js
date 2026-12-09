@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-export const ASSET_BASE_URL = import.meta.env.VITE_ASSET_URL || 'http://localhost:5000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://student-job-portal-2-1-whi9.onrender.com/api';
+export const ASSET_BASE_URL = import.meta.env.VITE_ASSET_URL || 'https://student-job-portal-2-1-whi9.onrender.com';
 
 const api = axios.create({
   baseURL: API_BASE_URL,

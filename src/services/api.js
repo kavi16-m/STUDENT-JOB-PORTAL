@@ -2,10 +2,16 @@ import axios from 'axios';
 
 const API_ORIGIN = 'https://student-job-portal-2-1-whi9.onrender.com';
 const configuredApiUrl = (import.meta.env.VITE_API_URL || `${API_ORIGIN}/api`).replace(/\/+$/, '');
-const API_BASE_URL = configuredApiUrl.endsWith('/api')
+const isLocalUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(?:\/|$)/i;
+const API_BASE_URL = !import.meta.env.DEV && isLocalUrl.test(configuredApiUrl)
+  ? `${API_ORIGIN}/api`
+  : configuredApiUrl.endsWith('/api')
   ? configuredApiUrl
   : `${configuredApiUrl}/api`;
-export const ASSET_BASE_URL = (import.meta.env.VITE_ASSET_URL || API_ORIGIN).replace(/\/+$/, '');
+const configuredAssetUrl = (import.meta.env.VITE_ASSET_URL || API_ORIGIN).replace(/\/+$/, '');
+export const ASSET_BASE_URL = !import.meta.env.DEV && isLocalUrl.test(configuredAssetUrl)
+  ? API_ORIGIN
+  : configuredAssetUrl;
 
 const api = axios.create({
   baseURL: API_BASE_URL,
